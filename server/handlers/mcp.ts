@@ -508,11 +508,7 @@ export const getServer = (context: PolicyContext) => {
         "convert-agreement-to-format",
         {
             description: "Converts an existing agreement to an output format",
-            // ponytail: cast to any because project zod (v3.24) and SDK bundled zod (v4.4)
-            // are separate instances; TypeScript sees ZodString-v3 and ZodString-v4 as
-            // distinct types. Runtime is fine (SDK accepts any zod raw shape). Upgrade
-            // project zod to v4 as a follow-up to remove the cast.
-            inputSchema: { agreementId: z.string(), format: z.enum(['html', 'markdown']) } as any,
+            inputSchema: { agreementId: z.string(), format: z.enum(['html', 'markdown']) },
             annotations: {
                 readOnlyHint: true,
                 destructiveHint: false,
@@ -549,7 +545,7 @@ Refer to the agreement's template model to determine which fields are required o
             inputSchema: {
                 agreementId: z.string(),
                 payload: z.union([z.record(z.string(), z.unknown()), z.string()]),
-            } as any,
+            },
             annotations: {
                 readOnlyHint: false,
                 destructiveHint: false,
@@ -596,7 +592,7 @@ Refer to the agreement's template model to determine which fields are required o
         'getTemplate',
         {
             description: 'Retrieve a template by ID',
-            inputSchema: { templateId: z.string() } as any,
+            inputSchema: { templateId: z.string() },
             annotations: {
                 readOnlyHint: true,
                 destructiveHint: false,
@@ -631,7 +627,7 @@ Refer to the agreement's template model to determine which fields are required o
         'getAgreement',
         {
             description: 'Retrieve an agreement by ID',
-            inputSchema: { agreementId: z.string() } as any,
+            inputSchema: { agreementId: z.string() },
             annotations: {
                 readOnlyHint: true,
                 destructiveHint: false,
